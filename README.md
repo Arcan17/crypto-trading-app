@@ -1,5 +1,11 @@
 # crypto-trading-app
 
+[![CI](https://github.com/Arcan17/crypto-trading-app/actions/workflows/ci.yml/badge.svg)](https://github.com/Arcan17/crypto-trading-app/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.11+-blue.svg)
+![Tests](https://img.shields.io/badge/tests-163%20passing-brightgreen.svg)
+![Type checked](https://img.shields.io/badge/mypy-checked-blue.svg)
+![License](https://img.shields.io/badge/license-MIT-lightgrey.svg)
+
 App modular de trading crypto orientada a **aprender** y **validar** estrategias
 antes de arriesgar dinero. El orden es deliberado y no negociable:
 
@@ -9,6 +15,30 @@ antes de arriesgar dinero. El orden es deliberado y no negociable:
 > código (ver `app/config.py`). El trading real recién se evalúa en Fase 9,
 > tras meses de paper trading validado. Nada aquí es consejo financiero ni
 > promesa de rentabilidad.
+
+---
+
+## ¿Qué demuestra este proyecto?
+
+No es un "bot que gana plata" — es lo contrario, y a propósito. Es un ejercicio de
+**validación honesta y disciplina de ingeniería** aplicado a un dominio donde casi
+todo el mundo se miente a sí mismo.
+
+- **Honestidad sobre los resultados.** El hallazgo central, documentado abajo: *ninguna
+  estrategia le gana al Buy & Hold en retorno crudo.* El valor real del router de
+  régimen es **preservar capital** (drawdown ~5% vs ~80% de aguantar). Decir esto en
+  voz alta es la diferencia entre invertir y apostar.
+- **Metodología de validación seria.** Backtesting sin lookahead, train/test split,
+  **walk-forward** (mide overfitting con datos out-of-sample), benchmark Buy & Hold y
+  **Calmar** (retorno ajustado por riesgo), validación **multi-activo** y en **bear markets**.
+- **Gestión de riesgo primero.** Sizing por % de riesgo, sin apalancamiento (bloqueado
+  por código), kill-switch por drawdown, event-risk gate. El modo `live` está **bloqueado
+  por diseño**, no por olvido.
+- **Software de calidad.** Arquitectura modular, indicadores implementados a mano,
+  **163 tests**, CI (ruff + black + mypy + pytest), config fail-fast, auditoría append-only
+  de cada decisión. Sin LLM y sin claves API (solo datos públicos).
+
+> Stack: Python 3.11 · pydantic v2 · SQLAlchemy · CCXT · Streamlit · pytest.
 
 ---
 
